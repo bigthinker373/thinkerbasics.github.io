@@ -1,0 +1,307 @@
+<html><head></head><body bgcolor="#5E2E19">
+
+<title>big thinker</title>
+<canvas id="canvas" height="1983" width="1983"></canvas>
+<script>
+
+function rng(min, max) {
+  const minCeiled = Math.ceil(min);
+  const maxFloored = Math.floor(max);
+  return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
+}
+
+var doodles = rng(10,31);
+if(rng(0,65) == 0)
+{
+doodles = 650;
+}
+var doodleposx = [];
+var doodleposy = [];
+var doodlenum = [];
+var doodleimg = [];
+var min = 350;
+var max = 500;
+for (let i = 0; i <= doodles; i++)
+{
+var sector = rng(0,3);
+doodleposx[i] = rng(min,max+max);
+doodleposy[i] = rng(min,max);
+if(sector == 1)
+{
+doodleposx[i] = rng(0,max+max);
+doodleposy[i] = rng(min,max);
+}
+if(sector == 2)
+{
+doodleposx[i] = rng(min,max+max);
+doodleposy[i] = rng(8,max);
+}
+doodlenum[i] = rng(1,11);
+ const img = new Image();
+  img.src = "doodle"+doodlenum[i]+".png";
+doodleimg[i] = img;
+}
+var nums = [-12,-12,-12,-12,-12];
+var selection = 0;
+var name = "big thinkers website";
+if (rng(0,4) == 0)
+{
+    var names = [
+"bigthinkers website",
+"big poopers website",
+"small thinkers website (original jokes)",
+"thinker basics website",
+"thinker websites",
+"btinhker websitge",
+"the tihnker website",
+"big thinker werberte",
+"patrick gamers website",
+"billiard sites",
+"mr.ecofriendly's website",
+"mr.ecofreddy's website",
+"john horror bb+ mods website",
+"john baldi damnation website",
+"john twoperts website",
+"bigt hnr awbeste",
+"bug tinerkaw hwebst",
+"big tenrki wbete",
+"big thinekr wrbrrtdsrte",
+"thg bignktert websate",
+"theinker biacss",
+"spongebob season 3 episode 44b",
+"big stinkers website",
+"big stinkers website (credit to gottasweepbs)",
+"i am big thinkers website, and i am not ashamed",
+"bigthinker373s website",
+"website pulling a big thinker",
+"big thinkers website being big thinkers website",
+"john worse flood events website",
+"#wedontneedanotherwebsite",
+"thinkers website",
+"bt's website",
+"big th*nkers website",
+"th*nkers website",
+"mr.plusmods92's website",
+"mr.pl*smods92's website",
+"b*g th*nkers website",
+"b*g th*nk*rs website",
+"b*g th*nk*rs w*bs*t*",
+"b** th****rs w******",
+"*** ******** *******",
+"john eco friendly mods nineteen eighty threes website",
+"john 1983s website",
+"**/**/****",
+"12/27/1983",
+"december 27th 1983",
+"Big Thinkers Website",
+"BIG THINKERS WEBSITE",
+"THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS THINKER BASICS ",
+"b ig  ' t,hink er s ,'webs i te",
+"big thinkers website'",
+"big thinkers webpage",
+"Alright, all set. I'll go set up the beartraps. I need you to keep the fire going. Go out into the woods and collect firewood. Then, bring it back and fuel the fire. The more firewood you get, the more points you'll earn. Alright, go for it.",
+"speeding millroys website",
+"Big Thinker's Website",
+"The Biggest Of Thinkers",
+"biig thinikurrr. big tihnkr. big thinkuuuuuur. big thunkaaaaaaar. big thinkiiiiiiiiiiiir. big thuiiinkiuuuiiiiaaaaaiiiiiiiiiiiiiiiieeeiar. biiiiiiiiiiiiiiiiiiiiig",
+"big thinkers gambit",
+"thijs is my ebiste",
+"BigThinkersEcoFriendlyWebsite.dll",
+"my awesome website",
+"john fragile windows website",
+"insert jab at someone i dont like here",
+"big big thinkers website",
+"this is the 65th fake name"
+];
+name = names[rng(0,names.length)];
+}
+
+var choices = ["> whos this","> youturbe","> bb+ mods","> video james","> screamingbaldi community server"];
+if(rng(0,9) == 0)
+{
+var randochoice = ["> who is this","> who is this guy","> who are you","> who is he","> whered you come from","> whered you go","> things about me that most people probably wont even look at","> who is big thinker","> who does this guy think he is","> this is the boring button"];
+choices[0] = randochoice[rng(0,randochoice.length)];
+}
+if(rng(0,9) == 0)
+{
+var randochoice = ["> youtube","> yourturbe","> youpoop","> videos","> videos (no james)","> weird encounters... scary...","> channel that is quite inactive","> yt","> this is the second boring button","> hall of unlisted videos"];
+choices[1] = randochoice[rng(0,randochoice.length)];
+}
+if(rng(0,9) == 0)
+{
+var randochoice = ["> baldis basics plus mods","> Baldis Basics Plus","> bbplus mods","> plus mods","> overrated stuff","> plus plus mods",">beeber plose mud","> look at the video james too pleeeease","> hell","> bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"];
+choices[2] = randochoice[rng(0,randochoice.length)];
+}
+if(rng(0,9) == 0)
+{
+var randochoice = ["> video jame","> videog ames","> video games","> vipple plame","> play my games","> ploy my goimes","> games","> can i use the bathroom","> please look at these","> not a boring button pleaaase"];
+choices[3] = randochoice[rng(0,randochoice.length)];
+}
+if(rng(0,9) == 0)
+{
+var randochoice = ["> screaming baldi server","> aaaaaaagh","> rauaaaaagh","> gaaaaaaaah","> aaaaaaaaaaaaeghyhg","> scream baldi, okay, aaah!","> baldi!","> screaming baldi discoords serfver","> cmmunity serfver  screaming balid","> baldi"];
+choices[4] = randochoice[rng(0,randochoice.length)];
+}
+
+    // Function to render the canvas
+    function rendercanvas(){
+        ctx.fillStyle = "#FF8C00";
+        ctx.fillRect(0, 0, 1983, 1983);
+    }
+	 
+	 function renderGui(){
+	         ctx.fillStyle = "#1A0F07";
+
+ctx.font = "48px Cooper Black";
+ctx.fillText(name, 10, 50);
+
+ctx.font = "24px Cooper Black";
+         var i = 0;
+for (var num of nums) {
+  if (selection == i)
+      {
+    nums[i] += (10-nums[i])*0.25;
+          } else {
+          nums[i] += (-12-nums[i])*0.25;
+          }
+    i = i + 1;
+}
+
+         var ib = 0;
+for (var num of doodlenum) {
+   ctx.drawImage(doodleimg[ib], doodleposx[ib],doodleposy[ib],120,120); 
+    ib = ib + 1;
+}
+
+
+ctx.fillText(choices[0], nums[0], 110);
+ctx.fillText(choices[1], nums[1], 150);
+ctx.fillText(choices[2], nums[2], 190);
+ctx.fillText(choices[3], nums[3], 230);
+ctx.fillText(choices[4], nums[4], 270);
+ctx.font = "12px Cooper Black";
+ctx.fillText("This is an Early Version of the website. Everything you see here is subject to change!", 10, 70);
+ctx.fillText("Update 8/7/2026 : Moved site to github, edited thinkerAPI a bit", 10, 85);
+ctx.fillText("Hahahaa!", 1920, 70);
+ctx.fillText("use [W] and [S] to navigate", 10, 295);
+ctx.fillText("press [D] to select", 10, 315);
+	 }
+var musics = false;
+    function loop() {
+rendercanvas();
+renderGui();
+if (navigator.userActivation.hasBeenActive) {
+if (musics == false) {
+musics = true;
+        let music = new Audio('mus_main.mp3');
+	music.loop = true;
+        music.play();
+}
+}
+}
+
+function playAudio() {
+        let sound = new Audio('tick.wav');
+        sound.play();
+    }
+
+
+
+    canvas=document.getElementById("canvas");
+    ctx=canvas.getContext("2d");
+    ctx.canvas.height = 1983;
+    ctx.canvas.width = 1983;
+
+ document.addEventListener("keydown", function(event) {
+      const output = document.getElementById("output");
+      
+      // Check the value of the 'key' property
+      switch (event.which) {
+            case 68:
+ if(selection == 0)
+{
+location.replace("about.html");
+}
+ if(selection == 1)
+{
+window.open("https://www.youtube.com/@bigthinker373");
+        let sound = new Audio('jakesfx.wav');
+        sound.play();
+var ic = doodleposx.length;
+var sector = rng(0,3);
+doodleposx[ic] = rng(min,max+max);
+doodleposy[ic] = rng(min,max);
+if(sector == 1)
+{
+doodleposx[ic] = rng(0,max+max);
+doodleposy[ic] = rng(min,max);
+}
+if(sector == 2)
+{
+doodleposx[ic] = rng(min,max+max);
+doodleposy[ic] = rng(8,max);
+}
+doodlenum[ic] = rng(1,11);
+ const img = new Image();
+  img.src = "creditjake.png";
+doodleimg[ic] = img;
+
+}
+ if(selection == 2)
+{
+location.replace("plusmods.html");
+}
+ if(selection == 3)
+{
+location.replace("wip.html");
+}
+ if(selection == 4)
+{
+
+window.open("https://discord.gg/bReck7tRDW");
+        let sound = new Audio('jakesfx.wav');
+        sound.play();
+var ic = doodleposx.length;
+var sector = rng(0,3);
+doodleposx[ic] = rng(min,max+max);
+doodleposy[ic] = rng(min,max);
+if(sector == 1)
+{
+doodleposx[ic] = rng(0,max+max);
+doodleposy[ic] = rng(min,max);
+}
+if(sector == 2)
+{
+doodleposx[ic] = rng(min,max+max);
+doodleposy[ic] = rng(8,max);
+}
+doodlenum[ic] = rng(1,11);
+ const img = new Image();
+  img.src = "creditjake.png";
+doodleimg[ic] = img;
+
+}
+          break;
+        case 87:
+                  if(selection > 0)
+          {
+          selection = selection - 1
+playAudio()
+          }
+          break;
+        case 83:
+           if(selection < 4)
+          {
+          selection = selection + 1
+playAudio()
+          }
+          break;
+        default:
+      }
+    });
+
+    setInterval(loop,22);
+</script>
+
+
+</body></html>

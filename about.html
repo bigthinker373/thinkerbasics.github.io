@@ -1,0 +1,103 @@
+<html><head></head><body bgcolor="#5E2E19">
+
+<title>big thinker</title>
+<canvas id="canvas" height="1983" width="1983"></canvas>
+<script>
+
+function rng(min, max) {
+  const minCeiled = Math.ceil(min);
+  const maxFloored = Math.floor(max);
+  return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
+}
+var name = "big thinkers website";
+
+    // Function to render the canvas
+    function rendercanvas(){
+        ctx.fillStyle = "#FF8C00";
+        ctx.fillRect(0, 0, 1983, 1983);
+    }
+	
+var blab = "thinkerwave.png";
+if (rng(0,65) == 0)
+{
+blab = "thinkerwave_rare.png";
+}
+
+  const img = new Image();
+        img.src = blab;
+ 
+	 function renderGui(){
+	         ctx.fillStyle = "#1A0F07";
+
+
+
+            ctx.drawImage(img, 300, 8,120,120); 
+
+ctx.font = "48px Cooper Black";
+ctx.fillText("about me", 10, 50);
+
+ctx.font = "24px Cooper Black";
+         var i = 110;
+ctx.fillText("my name is big thinker", 12, i);
+i = i + 40;
+ctx.fillText("i make unity games, bb+ mods, music, art, sometimes animations", 12, i);
+i = i + 40;
+ctx.fillText("theres nothing too special about me", 12, i);
+i = i + 40;
+ctx.fillText("im most well known for the eco friendly bb+ mod", 12, i);
+i = i + 40;
+ctx.fillText("im quite fond of Horror Media and i like to make Horror Media", 12, i);
+i = i + 40;
+ctx.fillText("i'd say im pretty good at coding, but anything like music or animation i tend to be hit or miss", 12, i);
+i = i + 40;
+ctx.fillText("if you need to ask me something i have a discord. thesigmatihnker", 12, i);
+i = i + 40;
+ctx.fillText("ignore that its a corny name i sort of just typed whatever came to mind in 2024", 12, i);
+i = i + 40;
+ctx.fillText("if you friend me for a question i'll probably just ask what it is answer it and then unfriend you", 12, i);
+i = i + 50;
+ctx.fillText("Okay Thats ALL idontliketalkingaboutmyself", 12, i);
+i = i + 25;
+ctx.font = "12px Cooper Black";
+ctx.fillText("press [A] to go back", 12, i);
+	 }
+	
+var musics = false;
+    function loop() {
+rendercanvas();
+renderGui();
+if (navigator.userActivation.hasBeenActive) {
+if (musics == false) {
+musics = true;
+        let music = new Audio('mus_something.wav');
+	music.loop = true;
+        music.play();
+}
+}
+
+}
+
+    canvas=document.getElementById("canvas");
+    ctx=canvas.getContext("2d");
+    ctx.canvas.height = 1983;
+    ctx.canvas.width = 1983;
+
+ document.addEventListener("keydown", function(event) {
+      const output = document.getElementById("output");
+      
+      // Check the value of the 'key' property
+      switch (event.which) {
+            case 65:
+         
+location.replace("index.html");
+
+          break;
+        default:
+      }
+    });
+
+    setInterval(loop,22);
+</script>
+
+
+</body></html>

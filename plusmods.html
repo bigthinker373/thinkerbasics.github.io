@@ -1,0 +1,232 @@
+<html><head></head><body bgcolor="#5E2E19">
+
+<title>big thinker</title>
+<canvas id="canvas" height="6500" width="1983"></canvas>
+<script>
+
+function rng(min, max) {
+  const minCeiled = Math.ceil(min);
+  const maxFloored = Math.floor(max);
+  return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
+}
+var nums = [];
+var numbs = [];
+var numcs = [];
+var selection = 0;
+var name = "bb+ mods";
+
+var choices = ["thinkerAPI","Fragile Windows","the oldest view","The Eco Friendly Mod","my awesome mod","Screwed Up Plus","ScreamingBaldi","Jam Pact","Baldi's Basics Dividinged","Super Duper Schoolhouse","Time Cycle","BBINF","Gas Tank","Medieval Pack"];
+var vers = ["v1.4 | 0.14.3", "WIP (UNDOWNLOADABLE)", "WIP (UNDOWNLOADABLE)", "WIP (UNDOWNLOADABLE)", "WIP (UNDOWNLOADABLE)", "WIP (UNDOWNLOADABLE)", "v1 | Any", "WIP (UNDOWNLOADABLE)", "WIP (UNDOWNLOADABLE)", "WIP (UNDOWNLOADABLE)", "WIP (UNDOWNLOADABLE)", "WIP (UNDOWNLOADABLE)", "WIP (UNDOWNLOADABLE)", "WIP (UNDOWNLOADABLE)"];
+var imgnames = ["thumb_thinkerapi.png","thumb_placeholder.png","thumb_placeholder.png","thumb_placeholder.png","thumb_placeholder.png","thumb_placeholder.png","thumb_screamingbaldi.png","thumb_placeholder.png","thumb_placeholder.png","thumb_placeholder.png","thumb_placeholder.png","thumb_placeholder.png","thumb_placeholder.png","thumb_placeholder.png"];
+var descimgnames = ["desc_thinkerapi.png","desc_fragilewindows.png","desc_reverchon.png","desc_ecofriendly.png","desc_awesome.png","desc_screwedup.png","desc_screamingbaldi.png","desc_tba.png","desc_tba.png","desc_tba.png","desc_tba.png","desc_tba.png","desc_tba.png","desc_tba.png"];
+var imgs = [];
+var descimgs = [];
+var builds = ["https://drive.google.com/file/d/1SzvNIEucuKrAodewUZ13_-lTXm5EggeT/view?usp=sharing","tba","tba","tba","tba","tba","https://drive.google.com/file/d/1TJ9WEJE81YlG1hoD8J-YwuvWFu5fcHID/view?usp=sharing","tba","tba","tba","tba","tba","tba","tba"];
+	var musics = false;
+if(rng(0,65) == 0)
+{
+choices[choices.length] = "Looking for something?";
+vers[vers.length] = "One of many.";
+imgnames[imgnames.length] = "thumb_1983.png";
+descimgnames[descimgnames.length] = "desc_1983.png";
+builds[builds.length] = "fbatoigjsithdgflkbghtfrownlog1";
+musics = true;
+}
+var h = 0;
+for (var imgname of imgnames) {
+var img = document.createElement("img");
+img.src = imgname;
+imgs[h] = img;
+nums[h] = -100;
+ h = h + 1;
+}
+h = 0;
+for (var descimgname of descimgnames) {
+var descimg = document.createElement("img");
+descimg.src = descimgname;
+descimgs[h] = descimg;
+numbs[h] = 0;
+numcs[h] = 0;
+ h = h + 1;
+}
+
+var dimg = document.createElement("img");
+dimg.src = "downloadthing.png";
+var choosing = false;
+
+
+    // Function to render the canvas
+    function rendercanvas(){
+        ctx.fillStyle = "#FF8C00";
+        ctx.fillRect(0, 0, 1983, 6500);
+    }
+	 
+	 function renderGui(){
+	         ctx.fillStyle = "#1A0F07";
+
+ctx.font = "48px Cooper Black";
+ctx.fillText(name, 10, 50);
+
+ctx.font = "24px Cooper Black";
+ctx.fillText("these require you to have Baldi's Basics Plus.", 10, 75);
+
+ctx.font = "12px Cooper Black";
+ctx.fillText("use [W] and [S] to navigate", 10, 95);
+ctx.fillText("use [A] to return and [D] to download", 10, 110);
+
+         var i = 0;
+var pos = 155;
+
+for (var num of nums) {
+
+  if (selection == i)
+      {
+    nums[i] += (28-nums[i])*0.25;
+    numbs[i] += (400-numbs[i])*0.25;
+if(choosing == false)
+{
+numcs[i] += (0-numcs[i])*0.25;
+} else {
+numcs[i] += (400-numcs[i])*0.25;
+}
+          } else {
+          nums[i] += (6-nums[i])*0.25;
+    numbs[i] += (0-numbs[i])*0.25;
+numcs[i] += (0-numcs[i])*0.25;
+          }
+
+ctx.font = "48px Cooper Black";
+ctx.fillText(choices[i], nums[i], pos);
+ctx.font = "12px Cooper Black";
+ctx.fillText(vers[i], nums[i], pos + 20);
+ctx.drawImage(dimg,nums[i]+numbs[i]+numcs[i],pos+30);
+ctx.drawImage(descimgs[i],nums[i]+numbs[i],pos+30);
+ctx.drawImage(imgs[i],nums[i],pos+30);
+
+    i = i + 1;
+pos = pos + 380;
+}
+	 }
+
+    function loop() {
+rendercanvas();
+renderGui();
+if (navigator.userActivation.hasBeenActive) {
+if (musics == false) {
+musics = true;
+        let music = new Audio('mus_bbp.mp3');
+	music.loop = true;
+        music.play();
+}
+}
+}
+
+function playAudio() {
+        let sound = new Audio('tick.wav');
+        sound.play();
+    }
+function playAudioDeny() {
+        let sound = new Audio('deny.wav');
+        sound.play();
+    }
+function playAudioPop() {
+        let sound = new Audio('press.wav');
+        sound.play();
+    }
+function playAudioYes() {
+        let sound = new Audio('download.wav');
+        sound.play();
+    }
+function playAudioNo() {
+        let sound = new Audio('nvm.wav');
+        sound.play();
+    }
+
+
+    canvas=document.getElementById("canvas");
+    ctx=canvas.getContext("2d");
+    ctx.canvas.height = 6500;
+    ctx.canvas.width = 1983;
+
+ document.addEventListener("keydown", function(event) {
+      const output = document.getElementById("output");
+      
+      // Check the value of the 'key' property
+      switch (event.which) {
+case 89:
+if(choosing == true)
+{
+choosing = false;
+if(vers[selection] == "One of many.")
+{
+const link = document.createElement('a');
+link.href = builds[selection];
+link.download = builds[selection];
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
+} else {
+window.open(builds[selection]);
+}
+playAudioYes();
+}
+break;
+case 78:
+if(choosing == true)
+{
+choosing = false;
+playAudioNo();
+}
+break;
+            case 68:
+if(choosing == false)
+{
+        if(builds[selection] == "tba")
+  {
+playAudioDeny();
+} else {
+playAudioPop();
+choosing = true;
+}
+}
+          break;
+            case 65:
+         
+if(choosing == true)
+{
+choosing = false;
+playAudioNo();
+} else {
+location.replace("index.html");
+}
+
+          break;
+        case 87:
+if(choosing == false)
+{
+                  if(selection > 0)
+          {
+		 playAudio();
+          selection = selection - 1
+          }
+}
+          break;
+        case 83:
+if(choosing == false)
+{
+           if(selection < choices.length-1)
+          {
+		 playAudio();
+          selection = selection + 1
+          }
+}
+          break;
+        default:
+      }
+    });
+
+    setInterval(loop,22);
+</script>
+
+
+</body></html>
